@@ -1,0 +1,37 @@
+{
+  "document": "platform-architecture.md",
+  "redactions": [
+    "CARD"
+  ],
+  "nodes": [
+    {
+      "key": "azure container apps",
+      "type": "Product"
+    },
+    {
+      "key": "azure openai",
+      "type": "Product"
+    },
+    {
+      "key": "fastapi",
+      "type": "Technology"
+    },
+    {
+      "key": "knowledge graph",
+      "type": "Concept"
+    },
+    {
+      "key": "langgraph",
+      "type": "Technology"
+    },
+    {
+      "key": "provenance",
+      "type": "Concept"
+    },
+    {
+      "key": "warehouse console",
+      "type": "Product"
+    }
+  ],
+  "edges": []
+}

@@ -1,0 +1,42 @@
+{
+  "workload": {
+    "documents": 60,
+    "chars_per_document": "about 700",
+    "mode": "fixture"
+  },
+  "runs": {
+    "new_content_concurrency_1": {
+      "requests": 60,
+      "p50_ms": 21.4,
+      "p95_ms": 27.0,
+      "p99_ms": 33.9,
+      "mean_ms": 21.6,
+      "throughput_rps": 46.18,
+      "status_counts": {
+        "201": 60
+      }
+    },
+    "new_content_concurrency_4": {
+      "requests": 60,
+      "p50_ms": 33.2,
+      "p95_ms": 294.1,
+      "p99_ms": 358.7,
+      "mean_ms": 62.8,
+      "throughput_rps": 62.15,
+      "status_counts": {
+        "201": 60
+      }
+    },
+    "unchanged_resubmission_concurrency_1": {
+      "requests": 60,
+      "p50_ms": 5.5,
+      "p95_ms": 6.2,
+      "p99_ms": 6.8,
+      "mean_ms": 5.4,
+      "throughput_rps": 184.08,
+      "status_counts": {
+        "200": 60
+      }
+    }
+  }
+}

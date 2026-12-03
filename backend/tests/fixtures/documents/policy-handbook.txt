@@ -1,0 +1,2 @@
+Finance Policy governs expense claims for every team.
+Data Retention Policy governs how long Provenance records are kept.

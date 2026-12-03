@@ -1,0 +1,25 @@
+{
+  "document": "policy-handbook.txt",
+  "redactions": [],
+  "nodes": [
+    {
+      "key": "data retention policy",
+      "type": "Policy"
+    },
+    {
+      "key": "finance policy",
+      "type": "Policy"
+    },
+    {
+      "key": "provenance",
+      "type": "Concept"
+    }
+  ],
+  "edges": [
+    {
+      "source": "data retention policy",
+      "predicate": "governs",
+      "target": "provenance"
+    }
+  ]
+}

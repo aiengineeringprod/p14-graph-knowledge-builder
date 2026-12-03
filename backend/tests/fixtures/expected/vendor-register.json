@@ -1,0 +1,80 @@
+{
+  "document": "vendor-register.md",
+  "redactions": [
+    "EMAIL"
+  ],
+  "nodes": [
+    {
+      "key": "blue harbor tools",
+      "type": "Organization"
+    },
+    {
+      "key": "customs broker api",
+      "type": "Product"
+    },
+    {
+      "key": "lyon depot",
+      "type": "Location"
+    },
+    {
+      "key": "maria chen",
+      "type": "Person"
+    },
+    {
+      "key": "northwind logistics",
+      "type": "Organization"
+    },
+    {
+      "key": "order ledger",
+      "type": "Product"
+    },
+    {
+      "key": "pgvector",
+      "type": "Technology"
+    },
+    {
+      "key": "postgresql",
+      "type": "Technology"
+    },
+    {
+      "key": "route planner",
+      "type": "Product"
+    },
+    {
+      "key": "warehouse console",
+      "type": "Product"
+    }
+  ],
+  "edges": [
+    {
+      "source": "blue harbor tools",
+      "predicate": "owns",
+      "target": "warehouse console"
+    },
+    {
+      "source": "lyon depot",
+      "predicate": "part_of",
+      "target": "northwind logistics"
+    },
+    {
+      "source": "maria chen",
+      "predicate": "works_for",
+      "target": "northwind logistics"
+    },
+    {
+      "source": "northwind logistics",
+      "predicate": "uses",
+      "target": "postgresql"
+    },
+    {
+      "source": "order ledger",
+      "predicate": "depends_on",
+      "target": "postgresql"
+    },
+    {
+      "source": "route planner",
+      "predicate": "related_to",
+      "target": "customs broker api"
+    }
+  ]
+}
