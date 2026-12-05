@@ -111,3 +111,27 @@ a colon-free copy of `frontend/`. Each requirement maps to a test in `docs/verif
 - No entity resolution beyond canonical names, no coreference, no document version diffing, no graph export.
 - Retraction removes orphans but does not downgrade sensitivity of nodes that remain (conservative by design).
 - Azure Bicep is a skeleton, not compiled or deployed.
+
+<!-- COMPOSE_CI:START -->
+## Portable Compose CI
+
+The [Compose CI workflow](.github/workflows/compose-ci.yml) runs on pull requests,
+pushes to `main`/`master`, and manual dispatch. It builds images, executes backend
+and frontend tests, starts a fresh fixture stack, and checks readiness, OpenAPI
+and Swagger through the UI proxy.
+Browser scenarios are not part of this project's baseline CI gate.
+
+Run the same checks from this project directory:
+
+```bash
+python3 .github/scripts/compose_ci.py --project-id p14
+```
+
+CI generates temporary credentials from `.env.example`; it does not read or
+overwrite your `.env`. It removes only its own temporary Compose stack and volumes.
+Safe summaries, redacted logs and available browser screenshots are written to
+`ci-artifacts/` (git-ignored). No Azure credentials or paid model calls are required.
+
+Workflow presence/configuration validation is not a hosted CI success claim,
+live Azure verification or production certification.
+<!-- COMPOSE_CI:END -->
