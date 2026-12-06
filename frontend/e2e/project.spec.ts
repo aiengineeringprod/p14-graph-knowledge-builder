@@ -1,4 +1,5 @@
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { expect, test } from "@playwright/test";
 import type { Page } from "@playwright/test";
 
@@ -8,7 +9,8 @@ import type { Page } from "@playwright/test";
  * Set P14_SCREENSHOT_DIR to save PNGs (the README links docs/screenshots/).
  */
 const KEY = process.env.P14_API_KEY ?? "";
-const SHOTS = process.env.P14_SCREENSHOT_DIR ?? "";
+const SHOTS = process.env.P14_SCREENSHOT_DIR ||
+  fileURLToPath(new URL("../../docs/screenshots", import.meta.url));
 const PLATFORM = `# Platform architecture
 
 FastAPI serves the Knowledge Graph API. The Knowledge Graph stores Provenance for every edge.
@@ -17,10 +19,11 @@ Blue Harbor Tools owns the Warehouse Console.
 `;
 
 async function shot(page: Page, name: string) {
-  if (SHOTS) await page.screenshot({ path: path.join(SHOTS, name), fullPage: false });
+  await page.screenshot({ path: path.join(SHOTS, name), fullPage: false });
 }
 
 async function connect(page: Page) {
+  if (!KEY) throw new Error("P14_API_KEY is required for end-to-end testing");
   await page.goto("/");
   await page.getByLabel("API key").fill(KEY);
   await page.getByRole("button", { name: "Connect" }).click();
@@ -32,8 +35,6 @@ async function open(page: Page, label: string) {
 }
 
 test.describe.serial("P14 smoke and screenshots", () => {
-  test.skip(!KEY, "Set P14_API_KEY to run the end-to-end flow");
-
   test("connects and ingests a document through the UI, showing every stage", async ({ page }) => {
     await connect(page);
     await shot(page, "01-ingest-lab-connected.png");
@@ -94,6 +95,15 @@ test.describe.serial("P14 smoke and screenshots", () => {
     await connect(page);
     await open(page, "Check My Understanding");
     await expect(page.getByRole("heading", { name: "Check My Understanding" })).toBeVisible();
+    const questions = page.locator("article.question");
+    await expect(questions).toHaveCount(7);
+    const grade = page.getByRole("button", { name: "Check all 7 answers" });
+    await expect(grade).toBeDisabled();
+    for (let index = 0; index < 7; index += 1) {
+      await questions.nth(index).getByRole("button").first().click();
+    }
+    await grade.click();
+    await expect(page.getByRole("status")).toContainText("/ 7 correct");
     await shot(page, "09-check-my-understanding.png");
   });
 

@@ -1,5 +1,29 @@
 # Verification
 
+## Current isolated fixture Compose release
+
+The 2026-12-06 working-tree campaign passed **99 backend, 24 frontend and 8
+browser tests**, with zero skipped tests. Images, readiness, 14-path OpenAPI,
+Swagger and owned-stack cleanup passed. The browser exercised document ingestion,
+stored chunk previews, graph/node provenance, clearance-filtered search,
+learning/source/API pages, seven-answer quiz grading and phone overflow.
+Ten current README-linked captures are persisted.
+
+The menu/icon crash is fixed with a component regression test. Missing browser
+credentials fail explicitly, and captures use the CI-isolated output directory
+or the documented default.
+[Final report and redacted sibling logs](../../../quality/ci-checks/p14-browser-release/results.json).
+Source SHA-256: `b9d37ddc62c3e973bb0ecaa3b2630e7468fa011bb27558ad5ba06d8d906aeb4c`.
+Owned namespace: `ci-p14-9df4f18317b6`.
+Repeat using the README's portable Compose CI command. Credentials are temporary
+and example-based; the real `.env` and existing databases/volumes were not changed.
+Live Azure, hosted CI, clean-checkout reproduction, collector query, broader
+model-quality/load evaluation and independent acceptance remain unverified.
+
+## Historical native verification
+
+The remaining sections describe the original native run, not this campaign.
+
 Status legend: **Verified** = run in this environment and passing. **Not verified** = not run here, with the reason.
 
 ## Environment used

@@ -18,7 +18,14 @@ import type {
   SearchResponse, Selection, Session,
 } from "./types";
 
-const KNOWLEDGE_PAGES = ["About this Project", "From the Book", "Code Explained", "Tools & Frameworks", "Term Glossary", "API Explorer"];
+const KNOWLEDGE_PAGES: { label: string; icon: LucideIcon }[] = [
+  { label: "About this Project", icon: FileText },
+  { label: "From the Book", icon: BookOpen },
+  { label: "Code Explained", icon: Code2 },
+  { label: "Tools & Frameworks", icon: Layers },
+  { label: "Term Glossary", icon: BookOpen },
+  { label: "API Explorer", icon: Braces },
+];
 const WRITER_ROLES = ["contributor", "steward"];
 const SIMULATIONS = ["none", "extractor_transient", "extractor_timeout", "commit_unknown"];
 
@@ -202,7 +209,6 @@ export default function App() {
     className={`nav-item ${page === label ? "active" : ""} ${sub ? "sub" : ""}`}
     aria-current={page === label ? "page" : undefined} onClick={() => setPage(label)}>
     <Icon size={17} /><span>{label}</span>{page === label && <span className="nav-indicator" />}</button>;
-  const knowledgeIcons: LucideIcon[] = [FileText, Code2, Layers, BookOpen, Braces];
 
   return <div className="app-shell">
     <aside className="sidebar">
@@ -212,7 +218,7 @@ export default function App() {
         <span className="nav-label">WORKSPACE</span>
         {nav("Ingest Lab", Upload)}{nav("Documents", FileText)}{nav("Graph View", Network)}{nav("Node Search", Search)}
         <span className="nav-label knowledge-label"><BookOpen size={13} /> KNOWLEDGE BASE</span>
-        {KNOWLEDGE_PAGES.map((label, index) => nav(label, knowledgeIcons[index], true))}
+        {KNOWLEDGE_PAGES.map(({ label, icon }) => nav(label, icon, true))}
         <span className="nav-label">LEARNING CHECK</span>
         {nav("Check My Understanding", CircleHelp)}
       </nav>
@@ -400,7 +406,7 @@ export default function App() {
             <p><b>504</b> DEPENDENCY_TIMEOUT / DEADLINE_EXCEEDED</p><p><b>202</b> unknown_outcome: reconcile by re-submitting</p></article></div>
         </section>}
 
-        {KNOWLEDGE_PAGES.includes(page) && page !== "API Explorer" && <Knowledge page={page} module={module} setModule={setModule} source={source} />}
+        {KNOWLEDGE_PAGES.some(({ label }) => label === page) && page !== "API Explorer" && <Knowledge page={page} module={module} setModule={setModule} source={source} />}
         {page === "From the Book" && <BookLink />}
         {page === "Check My Understanding" && <Quiz />}
         <footer><span>P14 / Graph Knowledge Builder</span><span>Learning project. Fixture extraction by default. No production certification.</span></footer>
